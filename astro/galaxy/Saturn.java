@@ -6,7 +6,7 @@ import java.applet.*;
 // import java.awt.image.*;
 // import java.util.*;
 // import java.io.*;
-// import java.net.*;
+import java.net.URI;
 // import java.text.*;
 import javax.swing.*;
 
@@ -41,7 +41,15 @@ public class Saturn extends JApplet implements ActionListener, WindowListener,
 	final int RUNGEKUTTA=3;
 
         public static void main(String[] args) {
-                new AppletFrame(new Saturn(), 1000, 1000);
+                // Enable macOS screen menu bar
+                System.setProperty("apple.laf.useScreenMenuBar", "true");
+                System.setProperty("apple.awt.application.name", "Saturn Simulator");
+
+                Saturn saturn = new Saturn();
+                AppletFrame frame = new AppletFrame(saturn, 1000, 1000);
+
+                // Create macOS menu bar
+                saturn.setupMenuBar(frame);
         }
 
 	public void init()
@@ -64,6 +72,11 @@ public class Saturn extends JApplet implements ActionListener, WindowListener,
 	    PAUSEPLAY = new JButton("Pause");
 	    APPLY = new JButton("Apply");
 	    SELECTION = new JComboBox();
+
+	    // Disable buttons initially until a valid instance is selected
+	    START.setEnabled(false);
+	    PAUSEPLAY.setEnabled(false);
+	    APPLY.setEnabled(false);
 	    SELECTION.addItem("--Select One--");
 	    SELECTION.addItem("Saturn");
 
@@ -129,10 +142,17 @@ public class Saturn extends JApplet implements ActionListener, WindowListener,
 	}
 
 	public void itemStateChanged(ItemEvent e) {
-	  if (e.getItem().equals("Saturn")) {staticelec=0; dt=0.00001; warp=5; n=100; N.enable();} else 
+	  if (e.getItem().equals("Saturn")) {staticelec=0; dt=0.00001; warp=5; n=100; N.enable();} else
 	  {}
-	  STATICELEC.setText(""+staticelec); 
+	  STATICELEC.setText(""+staticelec);
 	  DT.setText(""+dt); WARP.setText(""+warp); N.setText(""+n);
+
+	  // Enable buttons when a valid instance is selected
+	  if (!e.getItem().equals("--Select One--")) {
+	    START.setEnabled(true);
+	    PAUSEPLAY.setEnabled(true);
+	    APPLY.setEnabled(true);
+	  }
 	}
 
         public void actionPerformed(ActionEvent e)
@@ -269,4 +289,34 @@ public class Saturn extends JApplet implements ActionListener, WindowListener,
 	public void windowDeiconified(WindowEvent e) { gc.timer.start(); }
 	public void windowActivated(WindowEvent e) { }
 	public void windowDeactivated(WindowEvent e) { }
+
+	public void setupMenuBar(Frame frame) {
+		MenuBar menuBar = new MenuBar();
+
+		// Controls menu
+		Menu controlsMenu = new Menu("Controls");
+		MenuItem startItem = new MenuItem("Start", new MenuShortcut(KeyEvent.VK_R));
+		MenuItem pauseItem = new MenuItem("Pause", new MenuShortcut(KeyEvent.VK_P));
+		startItem.addActionListener(e -> START.doClick());
+		pauseItem.addActionListener(e -> PAUSEPLAY.doClick());
+		controlsMenu.add(startItem);
+		controlsMenu.add(pauseItem);
+
+		// Help menu
+		Menu helpMenu = new Menu("Help");
+		MenuItem homePageItem = new MenuItem("Prof. Vanderbei's Home Page");
+		homePageItem.addActionListener(e -> {
+			try {
+				Desktop.getDesktop().browse(new URI("https://vanderbei.princeton.edu"));
+			} catch (Exception ex) {
+				ex.printStackTrace();
+			}
+		});
+		helpMenu.add(homePageItem);
+
+		menuBar.add(controlsMenu);
+		menuBar.add(helpMenu);
+
+		frame.setMenuBar(menuBar);
+	}
 }
