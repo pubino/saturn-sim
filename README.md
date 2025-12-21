@@ -130,7 +130,3 @@ This simulator was originally written as a Java Applet for web browsers. It has 
 - Saturn's rings: https://en.wikipedia.org/wiki/Rings_of_Saturn
 - N-body problem: https://en.wikipedia.org/wiki/N-body_problem
 - Planetary rings: https://en.wikipedia.org/wiki/Planetary_ring
-
-## License
-
-Educational/Research use.
