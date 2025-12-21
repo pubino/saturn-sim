@@ -1,5 +1,7 @@
 # Saturn Simulator
 
+Part of [Vanderbei's Java Simulations](https://github.com/pubino/vanderbei-apps) collection.
+
 A Java-based gravitational N-body simulator by Professor Robert Vanderbei, Princeton University, focused on Saturn's ring and moon dynamics. This application simulates the complex gravitational interactions between Saturn and particles in its ring system, with optional static electricity effects that can influence dust particle behavior.
 
 ## Running the Application
